@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7.2-alpine
+    container_name: bench-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    cpus: 1.0
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 20
+
+
